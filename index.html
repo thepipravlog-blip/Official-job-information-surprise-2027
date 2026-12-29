@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | Official Job Information</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-navy: #050a18;
+            --bg-deep-blue: #0c1736;
+            --gold-primary: #f5c542;
+            --gold-bright: #ffe28a;
+            --gold-dark: #c48d17;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #10214f 0%, #050a18 65%, #02050d 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Fireworks Canvas */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card */
+        .luxury-card {
+            background: rgba(12, 23, 54, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 226, 138, 0.15);
+        }
+
+        /* Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #fff3c4 0%, #f5c542 45%, #d4961a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glowing Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #ffe28a 0%, #f5c542 50%, #c99219 100%);
+            color: #050a18;
+            box-shadow: 0 0 25px rgba(245, 197, 66, 0.4), 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(245, 197, 66, 0.65), 0 12px 24px rgba(0, 0, 0, 0.5);
+        }
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        /* Glowing WhatsApp Button */
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: all 0.25s ease;
+            animation: pulse-green 2.2s infinite;
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(37, 211, 102, 0.7);
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 34px rgba(37, 211, 102, 0.75); }
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: rgba(5, 10, 24, 0.6);
+            border: 1px solid rgba(245, 197, 66, 0.2);
+            transition: all 0.25s ease;
+        }
+        .service-card:hover {
+            border-color: rgba(245, 197, 66, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(245, 197, 66, 0.12);
+        }
+
+        /* Step Transition */
+        .step-panel {
+            display: none;
+            animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .step-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Heartbeat Animation */
+        .heart-pop {
+            animation: heartPop 0.4s ease;
+        }
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.45); }
+            100% { transform: scale(1); }
+        }
+
+        /* Toast Notification */
+        #toast-box {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Background Festive Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Main Centered Container -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between px-4 py-6 sm:py-8 max-w-2xl mx-auto">
+
+        <!-- Top Header & Brand Badge -->
+        <header class="w-full mb-5">
+            <div class="flex flex-col items-center text-center mb-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-2">
+                    <i class="fa-solid fa-crown text-amber-400"></i>
+                    <span>Official Job Information • By Shyam Kumar</span>
+                </div>
+            </div>
+
+            <!-- 3-Step Progress Indicator -->
+            <div class="luxury-card rounded-2xl p-3 sm:p-4">
+                <div class="flex items-center justify-between relative">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-1/2 left-6 right-6 h-1 -translate-y-1/2 bg-slate-800 rounded-full z-0">
+                        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Step 1 Indicator -->
+                    <button type="button" onclick="goToStep(1)" class="relative z-10 flex flex-col items-center gap-1 focus:outline-none">
+                        <div id="step-dot-1" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-amber-400 text-slate-950 shadow-[0_0_15px_rgba(245,197,66,0.6)]">
+                            1
+                        </div>
+                        <span id="step-label-1" class="text-[11px] font-semibold text-amber-300">Welcome</span>
+                    </button>
+
+                    <!-- Step 2 Indicator -->
+                    <button type="button" onclick="goToStep(2)" class="relative z-10 flex flex-col items-center gap-1 focus:outline-none">
+                        <div id="step-dot-2" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border border-slate-600">
+                            2
+                        </div>
+                        <span id="step-label-2" class="text-[11px] font-medium text-slate-400">Channel</span>
+                    </button>
+
+                    <!-- Step 3 Indicator -->
+                    <button type="button" onclick="goToStep(3)" class="relative z-10 flex flex-col items-center gap-1 focus:outline-none">
+                        <div id="step-dot-3" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border border-slate-600">
+                            3
+                        </div>
+                        <span id="step-label-3" class="text-[11px] font-medium text-slate-400">Services</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Step Content Area -->
+        <main class="w-full my-auto">
+
+            <!-- ================= STEP 1: WELCOME & SHAYARI ================= -->
+            <section id="step-1" class="step-panel active luxury-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-yellow-600/10 border border-amber-400/40 mb-4 shadow-lg">
+                    <span class="text-3xl">✨</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight gold-text mb-3">
+                    Happy New Year 2027!
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed mb-6">
+                    <span class="text-amber-300 font-semibold">Official Job Information</span> ki taraf se aap sabhi ko Naye Saal ki hardik shubhkamnayein! 🎉
+                </p>
+
+                <!-- Shayari Box -->
+                <div class="relative rounded-2xl p-5 sm:p-6 bg-slate-950/65 border border-amber-400/30 mb-6 text-center shadow-inner">
+                    <i class="fa-solid fa-quote-left text-amber-400/30 text-2xl absolute top-3 left-4"></i>
+                    <p class="text-base sm:text-lg font-medium text-amber-100 leading-relaxed italic">
+                        "Naya saal aaye banke ujala,<br>
+                        Khul jaye aapki kismat ka tala.<br>
+                        Hamesha aap par rahe khuda ki meharbani,<br>
+                        Yahi dua hai hamari — 2027 ho aapki zindagi ki sabse khoobsurat kahani!"
+                    </p>
+                    <p class="text-xs text-amber-300/80 font-semibold mt-3 tracking-wider uppercase">
+                        — Dil Se Shubhkamnayein • Shyam Kumar
+                    </p>
+                </div>
+
+                <!-- Step 1 Actions -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button type="button" onclick="triggerCelebration()" class="px-5 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-amber-400/40 flex items-center justify-center gap-2 transition active:scale-95">
+                        <span>Celebrate New Year</span>
+                        <span>🎉</span>
+                    </button>
+                    <button type="button" onclick="goToStep(2)" class="btn-gold px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                        <span>Next Step</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= STEP 2: WHATSAPP CHANNEL PROMOTION ================= -->
+            <section id="step-2" class="step-panel luxury-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 mb-4 shadow-[0_0_25px_rgba(37,211,102,0.3)]">
+                    <i class="fa-brands fa-whatsapp text-4xl text-emerald-400"></i>
+                </div>
+
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-400/30 mb-3">
+                    Official WhatsApp Channel
+                </span>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold gold-text mb-3">
+                    Official Job Information
+                </h2>
+
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
+                    Naya Saal 2027 aapke liye dher sari khushiyan aur kamyabi laye! Hamare <span class="text-emerald-400 font-semibold">WhatsApp Channel</span> se judkar payein rozana sabse tez aur bharosemand updates seedhe apne phone par.
+                </p>
+
+                <!-- Thank You Banner (Shown instantly after clicking Join) -->
+                <div id="thank-you-banner" class="hidden mb-5 rounded-2xl p-4 bg-emerald-500/20 border border-emerald-400/60 text-emerald-100 text-sm sm:text-base font-semibold shadow-lg">
+                    <div class="flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+                        <span>Hamare channel se judne ke liye dil se Thank You! 🙏</span>
+                    </div>
+                </div>
+
+                <!-- Prominent Join WhatsApp Button -->
+                <a href="https://whatsapp.com/channel/0029VbCXzeh0VycCFrYTLv17" target="_blank" rel="noopener noreferrer" onclick="handleJoinClick()" class="btn-whatsapp w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl font-bold text-base sm:text-lg mb-6">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Join WhatsApp Channel</span>
+                </a>
+
+                <p class="text-xs text-slate-400 mb-6">
+                    <i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i>
+                    100% Free & Safe Updates • Aapka number private rehta hai.
+                </p>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-700/60">
+                    <button type="button" onclick="goToStep(1)" class="px-4 py-3 rounded-xl font-semibold text-sm bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-600/60 flex items-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="goToStep(3)" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2">
+                        <span>Next Step</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= STEP 3: OUR SERVICES ================= -->
+            <section id="step-3" class="step-panel luxury-card rounded-3xl p-5 sm:p-8">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold border border-amber-400/30 mb-2">
+                        Step 3 • Hamari Suvidhayein
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold gold-text mb-2">
+                        Hamare Channel Se Hone Wale Kaam
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Sabhi zaroori sarkari aur educational jaankari ek hi jagah par:
+                    </p>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid grid-cols-1 gap-3 mb-6">
+                    <!-- Service 1 -->
+                    <div class="service-card rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-briefcase text-amber-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Sabhi Prakar ke Job Updates</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Sarkari & Private bharti, Railway, Police, Army, SSC aur local jobs ki sahi jankari.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/35 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-graduation-cap text-blue-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Scholarship Updates</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">10th, 12th, Graduation, Kanya Utthan Yojana, NSP aur Post-Matric scholarship updates.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-id-card text-emerald-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Driving & Learning Licence Updates</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Two-wheeler / Four-wheeler Licence apply, status check aur zaroori documents guidance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-book-open-reader text-purple-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Education Updates</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Admissions, Admit Card, Results, aur CTET, BPSC, Bihar Board exams ki taza khabar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card rounded-2xl p-4 flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-signature text-rose-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Online Forms & Land Records Assistance</h3>
+                            <p class="text-xs text-slate-300 mt-0.5">Jati, Aay, Niwas praman patra, Jamin raseed/bhumi jankari aur online form guidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 Call to Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <a href="https://whatsapp.com/channel/0029VbCXzeh0VycCFrYTLv17" target="_blank" rel="noopener noreferrer" onclick="handleJoinClick()" class="btn-whatsapp flex-1 px-5 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Join Channel Now</span>
+                    </a>
+                    <button type="button" onclick="handleShare()" class="btn-gold flex-1 px-5 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-share-nodes text-lg"></i>
+                        <span>Share with Friends</span>
+                    </button>
+                </div>
+
+                <!-- Back Navigation -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-700/60">
+                    <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-600/60 flex items-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" onclick="goToStep(1)" class="text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Start Over</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Persistent Interactive Live Counters Bar -->
+        <footer class="w-full mt-5">
+            <div class="luxury-card rounded-2xl p-3 sm:p-4">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+
+                    <!-- Live Like Counter -->
+                    <button type="button" onclick="handleLike()" class="group rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-rose-500/25 hover:border-rose-400/50 py-2.5 px-2 transition active:scale-95 flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-1.5 text-rose-400 mb-0.5">
+                            <i id="like-icon" class="fa-regular fa-heart text-base sm:text-lg transition-colors"></i>
+                            <span id="like-count" class="font-extrabold text-sm sm:text-base text-white">0</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-300 group-hover:text-rose-300">Likes</span>
+                    </button>
+
+                    <!-- Live Share Counter -->
+                    <button type="button" onclick="handleShare()" class="group rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-amber-500/25 hover:border-amber-400/50 py-2.5 px-2 transition active:scale-95 flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-1.5 text-amber-400 mb-0.5">
+                            <i class="fa-solid fa-share-from-square text-base sm:text-lg"></i>
+                            <span id="share-count" class="font-extrabold text-sm sm:text-base text-white">0</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-300 group-hover:text-amber-300">Shares</span>
+                    </button>
+
+                    <!-- Live Channel Join Counter -->
+                    <a href="https://whatsapp.com/channel/0029VbCXzeh0VycCFrYTLv17" target="_blank" rel="noopener noreferrer" onclick="handleJoinClick()" class="group rounded-xl bg-slate-900/70 hover:bg-slate-800/90 border border-emerald-500/25 hover:border-emerald-400/50 py-2.5 px-2 transition active:scale-95 flex flex-col items-center justify-center">
+                        <div class="flex items-center gap-1.5 text-emerald-400 mb-0.5">
+                            <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                            <span id="join-count" class="font-extrabold text-sm sm:text-base text-white">724+</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-300 group-hover:text-emerald-300">Joined</span>
+                    </a>
+
+                </div>
+
+                <!-- Subtle Local Tracking Note -->
+                <p class="text-[10px] sm:text-[11px] text-center text-slate-400 mt-2.5">
+                    * Counts are tracked locally on this device/browser preview.
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Custom Toast / Message Box (No alert()) -->
+    <div id="toast-box" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 text-amber-100 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+        <i id="toast-icon" class="fa-solid fa-sparkles text-amber-400"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. State Management & LocalStorage Persistence
+        // ============================================================
+        const STORAGE_KEY = 'oji_newyear_2027_stats_v1';
+        const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbCXzeh0VycCFrYTLv17';
+
+        const defaultStats = {
+            likes: 186,
+            shares: 94,
+            joins: 724,
+            userLiked: false,
+            userJoined: false
+        };
+
+        let stats = { ...defaultStats };
+
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    stats = { ...defaultStats, ...parsed };
+                }
+            } catch (e) {
+                console.warn('localStorage load error:', e);
+            }
+            updateCounterUI();
+        }
+
+        function saveStats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+            } catch (e) {
+                console.warn('localStorage save error:', e);
+            }
+        }
+
+        function updateCounterUI() {
+            document.getElementById('like-count').textContent = stats.likes;
+            document.getElementById('share-count').textContent = stats.shares;
+            document.getElementById('join-count').textContent = stats.joins + '+';
+
+            const likeIcon = document.getElementById('like-icon');
+            if (stats.userLiked) {
+                likeIcon.classList.remove('fa-regular');
+                likeIcon.classList.add('fa-solid', 'text-rose-500');
+            } else {
+                likeIcon.classList.remove('fa-solid', 'text-rose-500');
+                likeIcon.classList.add('fa-regular');
+            }
+
+            if (stats.userJoined) {
+                document.getElementById('thank-you-banner').classList.remove('hidden');
+            }
+        }
+
+        // ============================================================
+        // 2. Step Navigation Logic
+        // ============================================================
+        let currentStep = 1;
+
+        function goToStep(stepNumber) {
+            currentStep = stepNumber;
+
+            // Hide all step panels and show target
+            for (let i = 1; i <= 3; i++) {
+                const panel = document.getElementById(`step-${i}`);
+                const dot = document.getElementById(`step-dot-${i}`);
+                const label = document.getElementById(`step-label-${i}`);
+
+                if (i === stepNumber) {
+                    panel.classList.add('active');
+                } else {
+                    panel.classList.remove('active');
+                }
+
+                // Update Progress Dots
+                if (i < stepNumber) {
+                    dot.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.5)]';
+                    dot.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    label.className = 'text-[11px] font-semibold text-emerald-400';
+                } else if (i === stepNumber) {
+                    dot.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-amber-400 text-slate-950 shadow-[0_0_15px_rgba(245,197,66,0.6)]';
+                    dot.textContent = i;
+                    label.className = 'text-[11px] font-semibold text-amber-300';
+                } else {
+                    dot.className = 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-slate-800 text-slate-400 border border-slate-600';
+                    dot.textContent = i;
+                    label.className = 'text-[11px] font-medium text-slate-400';
+                }
+            }
+
+            // Update Progress Bar Width
+            const progressFill = document.getElementById('progress-bar-fill');
+            progressFill.style.width = stepNumber === 1 ? '0%' : stepNumber === 2 ? '50%' : '100%';
+
+            // Subtle confetti on reaching final step
+            if (stepNumber === 3 && typeof confetti === 'function') {
+                confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 }, colors: ['#f5c542', '#25D366', '#ffffff'] });
+            }
+        }
+
+        // ============================================================
+        // 3. Interactive Actions (Like, Share, Join, Celebrate)
+        // ============================================================
+        function handleLike() {
+            const likeIcon = document.getElementById('like-icon');
+            if (!stats.userLiked) {
+                stats.likes += 1;
+                stats.userLiked = true;
+                showToast('Shukriya! Aapka Like count ho gaya ❤️', 'fa-heart text-rose-400');
+            } else {
+                stats.likes = Math.max(0, stats.likes - 1);
+                stats.userLiked = false;
+                showToast('Like removed', 'fa-heart text-slate-400');
+            }
+            likeIcon.classList.remove('heart-pop');
+            void likeIcon.offsetWidth; // trigger reflow
+            likeIcon.classList.add('heart-pop');
+            saveStats();
+            updateCounterUI();
+        }
+
+        function handleJoinClick() {
+            if (!stats.userJoined) {
+                stats.joins += 1;
+                stats.userJoined = true;
+                saveStats();
+                updateCounterUI();
+            }
+            document.getElementById('thank-you-banner').classList.remove('hidden');
+            showToast('Channel se judne ke liye dil se Thank You! 🙏', 'fa-circle-check text-emerald-400');
+            triggerCelebration();
+        }
+
+        function handleShare() {
+            stats.shares += 1;
+            saveStats();
+            updateCounterUI();
+
+            const shareText = `Happy New Year 2027! 🎉 Official Job Information ki taraf se aap sabhi ko Naye Saal ki hardik shubhkamnayein!\n\nSabhi Job, Scholarship, Driving Licence aur Education updates ke liye hamara WhatsApp Channel join karein:\n${CHANNEL_URL}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Happy New Year 2027 | Official Job Information',
+                    text: shareText,
+                    url: window.location.href
+                }).then(() => {
+                    showToast('Share karne ke liye Thank You! 🎉', 'fa-share-nodes text-amber-400');
+                }).catch(() => {
+                    copyFallback(shareText);
+                });
+            } else {
+                copyFallback(shareText);
+            }
+        }
+
+        function copyFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Message copied! WhatsApp par share karein 📋', 'fa-copy text-amber-400');
+            } catch (e) {
+                showToast('Share count updated! Link ready to share.', 'fa-share text-amber-400');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function triggerCelebration() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#f5c542', '#ffe28a', '#25D366', '#60a5fa', '#ffffff']
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 45,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#f5c542', '#ffe28a', '#ffffff']
+                    });
+                    confetti({
+                        particleCount: 45,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#f5c542', '#ffe28a', '#25D366']
+                    });
+                }, 220);
+            }
+        }
+
+        let toastTimer;
+        function showToast(message, iconClass = 'fa-sparkles text-amber-400') {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+
+            msg.textContent = message;
+            icon.className = `fa-solid ${iconClass}`;
+
+            box.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.add('opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // ============================================================
+        // 4. Background Glowing Fireworks / Gold Particles Canvas
+        // ============================================================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createParticleBurst(x, y) {
+            const colors = ['#f5c542', '#ffe28a', '#38bdf8', '#25D366', '#fb7185'];
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = 1 + Math.random() * 2.5;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    radius: 1.5 + Math.random() * 2,
+                    alpha: 1,
+                    decay: 0.012 + Math.random() * 0.012,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Occasional subtle ambient burst
+            if (Math.random() < 0.015) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height * 0.55);
+                createParticleBurst(x, y);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.02; // gentle gravity
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        window.onload = function () {
+            loadStats();
+            animateFireworks();
+            setTimeout(() => {
+                triggerCelebration();
+            }, 600);
+        };
+    </script>
+</body>
+</html>
